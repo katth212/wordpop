@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WordPop! - Bé Vui Học Từ Vựng Tiếng Anh</title>
+  <!-- Phông chữ hỗ trợ đầy đủ dấu tiếng Việt, nét tròn thân thiện với trẻ em -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-animals">
+
+  <!-- Họa tiết trang trí nền động theo từng chủ đề -->
+  <div id="bg-decorations" class="bg-decorations" aria-hidden="true"></div>
+
+  <!-- Thanh điều hướng trên cùng -->
+  <header class="top-bar">
+    <div class="logo-group" id="btn-home" title="Về màn hình chọn chủ đề">
+      <span class="logo-badge">🎈</span>
+      <h1 class="logo-title">Word<span>Pop!</span></h1>
+    </div>
+
+    <div class="top-controls">
+      <span id="header-username" class="header-username hidden"></span>
+      <button id="btn-logout" class="btn-pill hidden" type="button">Đăng xuất</button>
+      <button id="btn-sound" class="btn-icon" title="Bật / Tắt âm thanh" aria-label="Bật tắt âm thanh">
+        🔊
+      </button>
+      <button id="btn-change-topic" class="btn-pill hidden">
+        🏠 Đổi chủ đề
+      </button>
+    </div>
+  </header>
+
+  <main class="app-container">
+
+    <!-- ================= MÀN HÌNH 1: CHỌN CHỦ ĐỀ ================= -->
+    <section id="screen-topics" class="screen active">
+
+      <!-- TÀI KHOẢN + BẢNG TIẾN ĐỘ: dữ liệu được lấy từ backend/SQLite -->
+      <section id="account-panel" class="account-panel">
+        <div id="auth-section">
+          <div class="account-heading">
+            <div>
+              <span class="account-eyebrow">WORDPOP! ACCOUNT</span>
+              <h3>Đăng nhập để lưu hành trình học tập</h3>
+              <p>Điểm số, lịch sử chơi và tiến độ của bé sẽ được lưu trong tài khoản.</p>
+            </div>
+            <span class="account-illustration">💾</span>
+          </div>
+
+          <div class="auth-tabs">
+            <button id="show-login-form" class="auth-tab active" type="button">Đăng nhập</button>
+            <button id="show-register-form" class="auth-tab" type="button">Tạo tài khoản</button>
+          </div>
+
+          <form id="login-form" class="auth-form">
+            <label>Tên đăng nhập
+              <input id="login-username" name="username" type="text" minlength="3" maxlength="20" autocomplete="username" placeholder="Ví dụ: bebong123" required />
+            </label>
+            <label>Mật khẩu
+              <input id="login-password" name="password" type="password" minlength="6" autocomplete="current-password" placeholder="Ít nhất 6 ký tự" required />
+            </label>
+            <button class="btn-3d btn-green" type="submit">Đăng nhập &amp; tiếp tục</button>
+          </form>
+
+          <form id="register-form" class="auth-form hidden">
+            <label>Tên đăng nhập
+              <input id="register-username" name="username" type="text" minlength="3" maxlength="20" autocomplete="username" placeholder="3–20 chữ cái, số hoặc dấu gạch dưới" required />
+            </label>
+            <label>Mật khẩu
+              <input id="register-password" name="password" type="password" minlength="6" autocomplete="new-password" placeholder="Ít nhất 6 ký tự" required />
+            </label>
+            <button class="btn-3d btn-green" type="submit">Tạo tài khoản</button>
+          </form>
+          <p id="auth-message" class="account-message" role="status">Hãy khởi động backend trước khi đăng nhập.</p>
+        </div>
+
+        <div id="account-dashboard" class="hidden">
+          <div class="account-heading">
+            <div>
+              <span class="account-eyebrow">LEARNING DASHBOARD</span>
+              <h3>Chào mừng trở lại, <span id="dashboard-username">bạn nhỏ</span>! 👋</h3>
+              <p>Đây là hành trình học từ vựng được lưu trong tài khoản.</p>
+            </div>
+            <span class="account-illustration">🏆</span>
+          </div>
+
+          <div class="progress-mini-grid">
+            <div class="progress-mini-item"><strong id="progress-total-games">0</strong><span>Tổng lượt chơi</span></div>
+            <div class="progress-mini-item"><strong id="progress-completed-games">0</strong><span>Ván hoàn thành</span></div>
+            <div class="progress-mini-item"><strong id="progress-best-score">0</strong><span>Điểm cao nhất</span></div>
+          </div>
+
+          <div class="progress-detail-grid">
+            <div class="progress-detail-box">
+              <h4>📚 Tiến độ theo chủ đề</h4>
+              <ul id="progress-by-topic" class="progress-list"><li>Chưa có dữ liệu.</li></ul>
+            </div>
+            <div class="progress-detail-box">
+              <h4>🕹️ 10 ván gần đây</h4>
+              <ul id="progress-recent" class="progress-list"><li>Chưa có dữ liệu.</li></ul>
+            </div>
+          </div>
+          <p id="account-message" class="account-message" role="status"></p>
+        </div>
+      </section>
+
+      <div class="hero-banner">
+        <span class="level-tag">✨ Trình độ A1 – A2 ✨</span>
+        <h2>Hôm nay bé muốn khám phá chủ đề nào?</h2>
+        <p>Lật thẻ tìm cặp <strong>Hình ảnh</strong> và <strong>Từ tiếng Anh</strong> tương ứng, lắng nghe phát âm và mở khóa sổ tay từ vựng nhé!</p>
+      </div>
+
+      <div class="topic-grid">
+        <button class="topic-card" data-topic="animals">
+          <div class="topic-icon-wrap">🦁</div>
+          <h3>Animals</h3>
+          <p class="topic-vi">Thế giới Động vật</p>
+          <span class="topic-count">8 từ vựng</span>
+        </button>
+
+        <button class="topic-card" data-topic="food">
+          <div class="topic-icon-wrap">🍔</div>
+          <h3>Food &amp; Drinks</h3>
+          <p class="topic-vi">Đồ ăn &amp; Thức uống</p>
+          <span class="topic-count">8 từ vựng</span>
+        </button>
+
+        <button class="topic-card" data-topic="school">
+          <div class="topic-icon-wrap">🎒</div>
+          <h3>School</h3>
+          <p class="topic-vi">Trường học vui vẻ</p>
+          <span class="topic-count">8 từ vựng</span>
+        </button>
+
+        <button class="topic-card" data-topic="nature">
+          <div class="topic-icon-wrap">🌈</div>
+          <h3>Weather &amp; Nature</h3>
+          <p class="topic-vi">Thời tiết &amp; Thiên nhiên</p>
+          <span class="topic-count">8 từ vựng</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= MÀN HÌNH 2: BÀN CHƠI GAME ================= -->
+    <section id="screen-game" class="screen">
+      <!-- Bảng thông số lượt chơi, thời gian, điểm số -->
+      <div class="hud-panel">
+        <div class="hud-topic">
+          <span id="hud-topic-icon">🦁</span>
+          <strong id="hud-topic-name">Animals</strong>
+        </div>
+
+        <div class="hud-stats">
+          <div class="stat-box">
+            <span class="stat-label">ĐIỂM SỐ</span>
+            <span id="stat-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">LƯỢT LẬT</span>
+            <span id="stat-moves" class="stat-value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">THỜI GIAN</span>
+            <span id="stat-timer" class="stat-value">00:00</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">ĐÃ GHÉP</span>
+            <span id="stat-pairs" class="stat-value">0/6</span>
+          </div>
+        </div>
+
+        <button id="btn-restart" class="btn-3d btn-yellow">🔄 Chơi lại</button>
+      </div>
+
+      <!-- Thanh hiển thị từ vừa ghép đúng & chuỗi Combo -->
+      <div class="feedback-bar">
+        <div id="last-match-banner" class="match-banner">
+          💡 Lật 1 thẻ hình ảnh và 1 thẻ từ tiếng Anh để ghép cặp!
+        </div>
+        <div id="combo-badge" class="combo-badge hidden">🔥 Combo x2!</div>
+      </div>
+
+      <!-- Lưới 12 thẻ bài (6 cặp) -->
+      <div id="card-grid" class="card-grid"></div>
+    </section>
+
+    <!-- ================= MÀN HÌNH 3: KẾT QUẢ & ÔN TẬP FLASHCARD ================= -->
+    <section id="screen-result" class="screen">
+      <!-- Khối 3A: Bảng tổng kết thành tích -->
+      <div id="result-summary-card" class="panel-card summary-card">
+        <div id="result-stars" class="stars-row">⭐⭐⭐</div>
+        <h2 id="result-title">Tuyệt vời quá bé ơi!</h2>
+        <p class="result-subtitle">Bé đã hoàn thành xuất sắc chủ đề <strong id="result-topic-name">Animals</strong></p>
+
+        <div class="summary-metrics">
+          <div class="metric-item">
+            <span>🏆 Tổng điểm</span>
+            <strong id="final-score">0</strong>
+          </div>
+          <div class="metric-item">
+            <span>👆 Số lượt lật</span>
+            <strong id="final-moves">0</strong>
+          </div>
+          <div class="metric-item">
+            <span>⏱️ Thời gian</span>
+            <strong id="final-time">00:00</strong>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-start-review" class="btn-3d btn-green btn-lg">
+            📖 Xem sổ tay từ vựng vừa học
+          </button>
+          <div class="secondary-actions">
+            <button id="btn-play-again-result" class="btn-3d btn-yellow">🔄 Chơi ván mới</button>
+            <button id="btn-other-topic-result" class="btn-3d btn-blue">🏠 Chọn chủ đề khác</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khối 3B: Sổ tay Flashcard từng từ vựng (ẩn lúc đầu, bấm nút mới mở) -->
+      <div id="flashcard-review-box" class="panel-card flashcard-box hidden">
+        <div class="fc-header">
+          <span class="fc-badge">SỔ TAY TỪ VỰNG</span>
+          <span id="fc-progress" class="fc-progress">Từ 1 / 6</span>
+        </div>
+
+        <div class="fc-body">
+          <div class="fc-visual">
+            <div id="fc-emoji" class="fc-emoji">🐯</div>
+            <button id="fc-speak-word" class="btn-3d btn-orange">
+              🔊 Nghe phát âm
+            </button>
+          </div>
+
+          <div class="fc-details">
+            <div class="fc-word-row">
+              <h3 id="fc-word">Tiger</h3>
+              <span id="fc-pos" class="pos-tag">Danh từ (n)</span>
+            </div>
+            <p id="fc-phonetic" class="fc-phonetic">/ˈtaɪ.ɡər/</p>
+
+            <div class="fc-meaning-box">
+              <span class="field-label">Nghĩa tiếng Việt:</span>
+              <p id="fc-meaning" class="fc-meaning">Con hổ</p>
+            </div>
+
+            <div class="fc-example-box">
+              <div class="example-top">
+                <span class="field-label">Câu ví dụ:</span>
+                <button id="fc-speak-example" class="btn-mini-audio" title="Nghe cả câu ví dụ">
+                  🔈 Nghe câu
+                </button>
+              </div>
+              <p id="fc-example-en" class="fc-example-en">The tiger runs very fast in the jungle.</p>
+              <p id="fc-example-vi" class="fc-example-vi">Con hổ chạy rất nhanh trong rừng rậm.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-nav">
+          <button id="btn-fc-prev" class="btn-3d btn-gray">⬅️ Từ trước</button>
+          <button id="btn-fc-back-summary" class="btn-3d btn-blue">🏅 Bảng điểm</button>
+          <button id="btn-fc-next" class="btn-3d btn-green">Từ tiếp theo ➡️</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

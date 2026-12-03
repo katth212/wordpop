@@ -1,0 +1,6 @@
+node_modules/
+backend/node_modules/
+backend/wordpop.db
+backend/wordpop.db-shm
+backend/wordpop.db-wal
+.env
